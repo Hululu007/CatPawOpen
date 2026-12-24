@@ -5802,6 +5802,42 @@ function createSourceConfigLoader(url, names, encryptedSeed = "") {
     }
   };
 }
+import buffer, { Buffer as Buffer2 } from "node:buffer";
+import { types as types2 } from "node:util";
+var isUtf8 = buffer.isUtf8 ?? ((bytes) => Buffer2.from(bytes.toString("utf8")).equals(bytes));
+var CompatTextDecoder = class {
+  constructor(encoding, options = {}) {
+    const NativeTextDecoder = globalThis.TextDecoder;
+    let decoder;
+    try {
+      return new NativeTextDecoder(encoding, options);
+    } catch (error) {
+      if (error?.code !== "ERR_NO_ICU" || !options?.fatal) throw error;
+      decoder = new NativeTextDecoder(encoding, { fatal: false, ignoreBOM: Boolean(options.ignoreBOM) });
+      if (decoder.encoding !== "utf-8") throw error;
+    }
+    return {
+      encoding: decoder.encoding,
+      fatal: true,
+      ignoreBOM: decoder.ignoreBOM,
+      decode(input, decodeOptions = {}) {
+        if (decodeOptions?.stream) throw new TypeError("无 ICU 的 UTF-8 回退仅支持完整输入");
+        let bytes;
+        if (ArrayBuffer.isView(input)) bytes = Buffer2.from(input.buffer, input.byteOffset, input.byteLength);
+        else if (types2.isAnyArrayBuffer(input)) bytes = Buffer2.from(input);
+        else return decoder.decode(input, decodeOptions);
+        if (types2.isSharedArrayBuffer(bytes.buffer)) bytes = Buffer2.from(bytes);
+        if (!isUtf8(bytes)) {
+          throw Object.assign(new TypeError("The encoded data was not valid for encoding utf-8"), { code: "ERR_ENCODING_INVALID_ENCODED_DATA" });
+        }
+        return decoder.decode(bytes, decodeOptions);
+      }
+    };
+  }
+};
+function decodeStrictUtf8(bytes) {
+  return new CompatTextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
 var text = (value) => String(value ?? "").trim();
 var label = (value) => text(value).replace(/[$#]/g, " ");
 var pageOf = (value) => Number.isSafeInteger(Number(value)) && Number(value) > 0 ? Number(value) : 1;
@@ -5860,7 +5896,7 @@ function readParserResponse(raw, privateKey) {
     if (block[0] || ![1, 2].includes(block[1]) || end < 10 || block[1] === 1 && !block.subarray(2, end).every((byte) => byte === 255)) throw new Error("解析响应填充无效");
     parts.push(block.subarray(end + 1));
   }
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(parts)));
+  return JSON.parse(decodeStrictUtf8(Buffer.concat(parts)));
 }
 function headersOf(value) {
   const result = {};

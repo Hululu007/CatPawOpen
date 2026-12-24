@@ -1788,6 +1788,42 @@ var req = _axios.create({
   proxy: false
 });
 var req_default = req;
+import buffer, { Buffer as Buffer2 } from "node:buffer";
+import { types } from "node:util";
+var isUtf8 = buffer.isUtf8 ?? ((bytes2) => Buffer2.from(bytes2.toString("utf8")).equals(bytes2));
+var CompatTextDecoder = class {
+  constructor(encoding, options = {}) {
+    const NativeTextDecoder = globalThis.TextDecoder;
+    let decoder;
+    try {
+      return new NativeTextDecoder(encoding, options);
+    } catch (error) {
+      if (error?.code !== "ERR_NO_ICU" || !options?.fatal) throw error;
+      decoder = new NativeTextDecoder(encoding, { fatal: false, ignoreBOM: Boolean(options.ignoreBOM) });
+      if (decoder.encoding !== "utf-8") throw error;
+    }
+    return {
+      encoding: decoder.encoding,
+      fatal: true,
+      ignoreBOM: decoder.ignoreBOM,
+      decode(input, decodeOptions = {}) {
+        if (decodeOptions?.stream) throw new TypeError("无 ICU 的 UTF-8 回退仅支持完整输入");
+        let bytes2;
+        if (ArrayBuffer.isView(input)) bytes2 = Buffer2.from(input.buffer, input.byteOffset, input.byteLength);
+        else if (types.isAnyArrayBuffer(input)) bytes2 = Buffer2.from(input);
+        else return decoder.decode(input, decodeOptions);
+        if (types.isSharedArrayBuffer(bytes2.buffer)) bytes2 = Buffer2.from(bytes2);
+        if (!isUtf8(bytes2)) {
+          throw Object.assign(new TypeError("The encoded data was not valid for encoding utf-8"), { code: "ERR_ENCODING_INVALID_ENCODED_DATA" });
+        }
+        return decoder.decode(bytes2, decodeOptions);
+      }
+    };
+  }
+};
+function decodeStrictUtf8(bytes2) {
+  return new CompatTextDecoder("utf-8", { fatal: true }).decode(bytes2);
+}
 import crypto2 from "node:crypto";
 var MAX_PACKET_BYTES = 16 * 1024 * 1024;
 var MAX_PLAINTEXT_BYTES = 4 * 1024 * 1024;
@@ -2184,7 +2220,7 @@ function decodeBootstrapImage(input, candidates) {
     const decipher = crypto2.createDecipheriv("aes-256-cbc", key.subarray(0, 32), payload.iv);
     const plain = Buffer.concat([decipher.update(payload.ciphertext), decipher.final()]);
     boundedBuffer(plain, "bootstrap plaintext", MAX_PLAINTEXT_BYTES);
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(plain));
+    return JSON.parse(decodeStrictUtf8(plain));
   }
   throw new Error("Bootstrap HMAC 未匹配任何候选密钥");
 }
@@ -2388,7 +2424,7 @@ function canonicalJson(value) {
 }
 function parseJson(bytes2, parser) {
   try {
-    return parser.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytesOf(bytes2)));
+    return parser.parse(decodeStrictUtf8(bytesOf(bytes2)));
   } catch {
     throw fail("响应 JSON 无效");
   }
