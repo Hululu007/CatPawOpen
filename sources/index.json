@@ -392,6 +392,265 @@
     "revision": "02dfa252a7e81f0c"
   },
   {
+    "key": "keke",
+    "type": 3,
+    "name": "可可影视",
+    "filename": "可可影视.js",
+    "revision": "5d8cb4481330bbed"
+  },
+  {
+    "key": "aizj",
+    "type": 3,
+    "name": "爱追剧",
+    "filename": "爱追剧.js",
+    "revision": "981ee6edb94478b9"
+  },
+  {
+    "key": "kankanya",
+    "type": 3,
+    "name": "看看鸭",
+    "filename": "看看鸭.js",
+    "revision": "7dbd9cb1a7d61f8b"
+  },
+  {
+    "key": "wencai",
+    "type": 3,
+    "name": "文采",
+    "filename": "文采.js",
+    "revision": "06c82a564c097b1a"
+  },
+  {
+    "key": "rebo",
+    "type": 3,
+    "name": "热播",
+    "filename": "热播.js",
+    "revision": "2c133c2054198028"
+  },
+  {
+    "key": "bobo",
+    "type": 3,
+    "name": "波波",
+    "filename": "波波.js",
+    "revision": "d2a0b3d9f1203e04"
+  },
+  {
+    "key": "ikanbot",
+    "type": 3,
+    "name": "爱看",
+    "filename": "爱看.js",
+    "revision": "62709fb0d6e92eda"
+  },
+  {
+    "key": "xgcartoon",
+    "type": 3,
+    "name": "西瓜卡通",
+    "filename": "西瓜卡通.js",
+    "revision": "33f67faeb7740490"
+  },
+  {
+    "key": "manjuxifan",
+    "type": 3,
+    "name": "西饭短剧",
+    "filename": "西饭短剧.js",
+    "revision": "7d3fd246c6f0cd18"
+  },
+  {
+    "key": "baiduduanju",
+    "type": 3,
+    "name": "百度好看短剧",
+    "filename": "百度好看短剧.js",
+    "revision": "d5452e365ece9572"
+  },
+  {
+    "key": "duanjuqimiao",
+    "type": 3,
+    "name": "七猫短剧",
+    "filename": "七猫短剧.js",
+    "revision": "ae5f9967f27a3809"
+  },
+  {
+    "key": "weiguanduanju",
+    "type": 3,
+    "name": "围观短剧",
+    "filename": "围观短剧.js",
+    "revision": "9d20ea9ca9075aa0"
+  },
+  {
+    "key": "huashijie",
+    "type": 3,
+    "name": "华视界直播",
+    "filename": "华视界直播.js",
+    "revision": "d8e5e5c446f07faf"
+  },
+  {
+    "key": "douyu",
+    "type": 3,
+    "name": "斗鱼直播",
+    "filename": "斗鱼直播.js",
+    "revision": "f3d595a4e5bc30c5"
+  },
+  {
+    "key": "huya",
+    "type": 3,
+    "name": "虎牙直播",
+    "filename": "虎牙直播.js",
+    "revision": "cbb20ff65509bd78"
+  },
+  {
+    "key": "sports9580",
+    "type": 3,
+    "name": "9580看球",
+    "filename": "9580看球.js",
+    "revision": "0dccc159a152d13c"
+  },
+  {
+    "key": "kanqiutong",
+    "type": 3,
+    "name": "看球通",
+    "filename": "看球通.js",
+    "revision": "f192e9d11e39eb11"
+  },
+  {
+    "key": "wwe",
+    "type": 3,
+    "name": "WWE录像",
+    "filename": "WWE录像.js",
+    "revision": "0e48f57d18c49dcc"
+  },
+  {
+    "key": "ximalaya",
+    "type": 3,
+    "name": "喜马拉雅",
+    "filename": "喜马拉雅.js",
+    "revision": "e4806177fec9b52e"
+  },
+  {
+    "key": "qingting",
+    "type": 3,
+    "name": "蜻蜓FM",
+    "filename": "蜻蜓FM.js",
+    "revision": "5a1bc059c424faa0"
+  },
+  {
+    "key": "tingyou",
+    "type": 3,
+    "name": "听友听书",
+    "filename": "听友听书.js",
+    "revision": "cb68e50d4fcbf889"
+  },
+  {
+    "key": "movtor",
+    "type": 3,
+    "name": "Movtor",
+    "filename": "Movtor.js",
+    "revision": "01db9110bb51f032"
+  },
+  {
+    "key": "hema",
+    "type": 3,
+    "name": "河马短剧",
+    "filename": "河马短剧.js",
+    "revision": "caee3938ade149ee"
+  },
+  {
+    "key": "kvms",
+    "type": 3,
+    "name": "4K影视",
+    "filename": "4K影视.js",
+    "revision": "619d83101bccfa25"
+  },
+  {
+    "key": "ysdq",
+    "type": 3,
+    "name": "影视大全",
+    "filename": "影视大全.js",
+    "revision": "ff57749645acbf07"
+  },
+  {
+    "key": "fktv",
+    "type": 3,
+    "name": "凡客TV",
+    "filename": "凡客TV.js",
+    "revision": "4d231e744151f97b"
+  },
+  {
+    "key": "dongpian",
+    "type": 3,
+    "name": "懂片帝",
+    "filename": "懂片帝.js",
+    "revision": "a59d9b1142018bec"
+  },
+  {
+    "key": "douyinlive",
+    "type": 3,
+    "name": "抖音直播",
+    "filename": "抖音直播.js",
+    "revision": "6b9c560e5a011497"
+  },
+  {
+    "key": "kuaishou",
+    "type": 3,
+    "name": "快手直播",
+    "filename": "快手直播.js",
+    "revision": "5ff041f13b450bde"
+  },
+  {
+    "key": "sports88",
+    "type": 3,
+    "name": "88看球",
+    "filename": "88看球.js",
+    "revision": "d213ea75c2ba44ee"
+  },
+  {
+    "key": "gyweb",
+    "type": 3,
+    "name": "观影视界",
+    "filename": "观影视界.js",
+    "revision": "7f1b133268c03387"
+  },
+  {
+    "key": "dy6v",
+    "type": 3,
+    "name": "6v电影",
+    "filename": "6v电影.js",
+    "revision": "bd7a692c725c47f4"
+  },
+  {
+    "key": "mipan",
+    "type": 3,
+    "name": "觅盘",
+    "filename": "觅盘.js",
+    "revision": "05f7cd2d392fe5b5"
+  },
+  {
+    "key": "yinpai",
+    "type": 3,
+    "name": "银牌",
+    "filename": "银牌.js",
+    "revision": "dcd77d99ffd11d11"
+  },
+  {
+    "key": "fourkmp",
+    "type": 3,
+    "name": "MM",
+    "filename": "MM.js",
+    "revision": "5e28dfb2d528e85e"
+  },
+  {
+    "key": "nivod",
+    "type": 3,
+    "name": "泥视频",
+    "filename": "泥视频.js",
+    "revision": "02ec85dc669fa835"
+  },
+  {
+    "key": "jisuzhuiju",
+    "type": 3,
+    "name": "极速追剧",
+    "filename": "极速追剧.js",
+    "revision": "c80886ca4141add8"
+  },
+  {
     "key": "douban",
     "type": 3,
     "name": "豆瓣",
