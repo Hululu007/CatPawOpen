@@ -31,7 +31,7 @@ var getSettingCache = async (server) => ({
   cookie: await getCookieCache(server)
 });
 var DEFAULT_BASE_URL = "https://www.xn--rhqp87dfoiv9a830g.com";
-var IMG_BASE_URL = "https://s.tutu.pm/img";
+var IMG_BASE_URL = "https://img.1234cdn.com/img";
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 var COOKIE_ENV_KEYS = ["CATPAW_GUANYING_COOKIE", "GUANYING_COOKIE"];
 var PAN_BATCH_PARSE_LIMIT = 12;
@@ -280,7 +280,11 @@ async function requestData(url, setting, options = {}, retried = false) {
     await solvePow(setting, resp?.headers?.["set-cookie"]);
     return requestData(url, setting, options, true);
   }
-  return resp?.data;
+  const data = resp?.data;
+  if (typeof data === "string" && /<title\b[^>]*>\s*未登录，访问受限\s*<\/title>/i.test(data)) {
+    throw new Error("观影未登录或登录已失效，请在站源设置中更新 app_auth");
+  }
+  return data;
 }
 async function requestHtml(url, setting, options = {}) {
   const data = await requestData(url, setting, options);
@@ -571,9 +575,16 @@ function applyPanDetail(vod, parsed) {
   if (Array.isArray(parsed?.links) && parsed.links.length) vod.vod_links = parsed.links;
 }
 async function loadResource(dir, id, setting) {
-  const resource = await requestJson(`/res/downurl/${dir}/${id}`, setting, { referer: `${setting.baseUrl}/${dir}/${id}` });
+  const resource = await requestJson(`/res/downurl/${dir}/${id}?tab=pan`, setting, {
+    referer: `${setting.baseUrl}/${dir}/${id}`
+  });
   if (resource?.code && resource.code !== 200) {
     throw new Error(normalizeText(resource.msg) || `资源接口返回 ${resource.code}`);
+  }
+  const panlist = resource?.panlist;
+  const empty = Array.isArray(panlist) && panlist.length === 0;
+  if (!empty && !Array.isArray(panlist?.url) && !Array.isArray(panlist?.list)) {
+    throw new Error("观影网盘资源响应异常，请稍后重试");
   }
   return resource;
 }
